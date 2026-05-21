@@ -1,27 +1,12 @@
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 
-export default defineConfig(() => {
-  return {
-    // Legacy interactive prototype — production SEO build uses `npm run build` → dist/
-    plugins: [react(), tailwindcss()],
-    build: {
-      outDir: 'dist-spa',
-      emptyOutDir: true,
-    },
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
-    },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
-    },
-  };
+/**
+ * Minimal config for Railpack: static wiki builds to `dist/` via `npm run build`.
+ * Railpack deploys the Vite outDir — must match scripts/build-static-site.ts output.
+ */
+export default defineConfig({
+  build: {
+    outDir: 'dist',
+    emptyOutDir: false,
+  },
 });

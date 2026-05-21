@@ -8,7 +8,7 @@
     "dev": "tsx scripts/build-static-site.ts && serve dist -l 3001",
     "preview": "serve dist -l 3001",
     "generate:assets": "tsx scripts/build-static-site.ts",
-    "dev:spa": "vite --port=3000 --host=0.0.0.0",
+    "dev:spa": "vite --config vite.spa.config.ts --port=3000 --host=0.0.0.0",
     "lint": "tsc --noEmit",
     "clean": "rm -rf dist"
   },
