@@ -3,10 +3,18 @@
   "provider": "node",
   "steps": {
     "build": {
-      "commands": ["npm run build"]
+      "commands": ["npm run build"],
+      "deployOutputs": ["dist", "server.js", "package.json", "node_modules", "public"]
     }
   },
   "deploy": {
-    "startCommand": "node server.js"
+    "startCommand": "node server.js",
+    "inputs": [
+      "...",
+      {
+        "step": "build",
+        "include": ["dist", "server.js", "package.json", "node_modules", "public"]
+      }
+    ]
   }
 }
