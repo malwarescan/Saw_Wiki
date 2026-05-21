@@ -1,0 +1,6 @@
+{
+  "name": "Startup Domain Wiki",
+  "description": "An authoritative, editorial-style knowledge base and decision guide for founders navigating premium domain name strategy, negotiation, brokerages, and escrow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
