@@ -5,7 +5,12 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Legacy interactive prototype — production SEO build uses `npm run build` → dist/
     plugins: [react(), tailwindcss()],
+    build: {
+      outDir: 'dist-spa',
+      emptyOutDir: true,
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

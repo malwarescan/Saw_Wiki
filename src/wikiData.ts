@@ -106,7 +106,7 @@ export const evidenceFacts: FactItem[] = [
     sourceDate: 'Registrar Tech Report 2025',
     confidenceScore: 'High/Definitive',
     commercialPath: 'Domain Portfolios via Saw.com',
-    commercialPathUrl: 'https://saw.com/buy-domains/'
+    commercialPathUrl: 'https://saw.com/buy-domain'
   },
   {
     entity: 'WIPO Trademark Filing Statistics',
@@ -114,7 +114,7 @@ export const evidenceFacts: FactItem[] = [
     sourceDate: 'WIPO Analytics, Dec 2024',
     confidenceScore: 'High/Definitive',
     commercialPath: 'Trademark Defense Services',
-    commercialPathUrl: 'https://saw.com/blog/'
+    commercialPathUrl: 'https://saw.com/blog/en/articles'
   },
   {
     entity: 'AI Naming Index (Y-Combinator Cohorts)',
@@ -122,7 +122,7 @@ export const evidenceFacts: FactItem[] = [
     sourceDate: 'YC Directory Audit 2025',
     confidenceScore: 'Medium/Strong',
     commercialPath: 'Premium .ai Domains Matrix',
-    commercialPathUrl: 'https://saw.com/ai-domains/'
+    commercialPathUrl: 'https://saw.com/premium-domain-marketplace'
   },
   {
     entity: 'Registrar Market Share Research',
@@ -130,7 +130,7 @@ export const evidenceFacts: FactItem[] = [
     sourceDate: 'DNJournal Sales Log Q1 2026',
     confidenceScore: 'Medium/Strong',
     commercialPath: 'Appraise Your Domain Guide',
-    commercialPathUrl: 'https://saw.com/services/'
+    commercialPathUrl: 'https://saw.com/appraisals'
   },
   {
     entity: 'Email Hijacking & Brand Mimicry Study',
@@ -138,7 +138,7 @@ export const evidenceFacts: FactItem[] = [
     sourceDate: 'CyberSecurity Coalition 2024',
     confidenceScore: 'High/Definitive',
     commercialPath: 'Corporate Stealth Acquisitions',
-    commercialPathUrl: 'https://saw.com/branding/'
+    commercialPathUrl: 'https://saw.com/contact-us'
   },
   {
     entity: 'Brokerage Acquisition Rates',
@@ -146,7 +146,7 @@ export const evidenceFacts: FactItem[] = [
     sourceDate: 'Industry Broker Association Brief 2025',
     confidenceScore: 'Medium/Strong',
     commercialPath: 'Saw.com Outbound Domain Brokerage',
-    commercialPathUrl: 'https://saw.com/sell-domains/'
+    commercialPathUrl: 'https://saw.com/outbound-brokerage'
   }
 ];
 

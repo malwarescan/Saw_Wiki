@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Calculator, ShieldAlert, Sparkles, TrendingUp, HelpCircle, FileDown, CheckCircle } from 'lucide-react';
 import { DomainValuationInput, ValuationOutput } from '../types';
+import { SAW_LINKS } from '../sawLinks';
 
 export const ValuationCalculator: React.FC = () => {
   const [domainName, setDomainName] = useState('quantumstack');
@@ -363,7 +364,7 @@ export const ValuationCalculator: React.FC = () => {
             <div className="bg-blue-50/70 rounded-lg p-3 border border-blue-100 text-blue-900 text-[11px] leading-relaxed flex items-start space-x-2">
               <TrendingUp className="h-4 w-4 text-blue-600 flex-shrink-0 mt-0.5" />
               <span>
-                Want professional negotiation assistance? Access premium brokerage services directly at <a href="https://saw.com" target="_blank" rel="noopener noreferrer" className="underline font-bold text-blue-700 hover:text-blue-800">Saw.com</a>.
+                Want professional negotiation assistance? Access premium brokerage services directly at <a href={SAW_LINKS.home} target="_blank" rel="noopener noreferrer" className="underline font-bold text-blue-700 hover:text-blue-800">Saw.com</a>.
               </span>
             </div>
           </div>

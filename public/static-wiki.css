@@ -1,0 +1,143 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+a {
+  color: #2563eb;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.site-header {
+  background: #0c1e3e;
+  color: #fff;
+  padding: 1rem 1.5rem;
+}
+
+.site-header a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.site-nav a {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+h1 {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  color: #0f172a;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 2rem 0 0.75rem;
+  color: #0f172a;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: #475569;
+}
+
+.topic-list {
+  padding-left: 1.25rem;
+}
+
+.topic-list li {
+  margin: 0.35rem 0;
+}
+
+.faq-item {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+}
+
+.faq-item h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.checklist li {
+  margin: 0.5rem 0;
+}
+
+.facts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  margin-top: 1rem;
+}
+
+.facts-table th,
+.facts-table td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.facts-table th {
+  background: #f1f5f9;
+}
+
+.site-footer {
+  border-top: 1px solid #e2e8f0;
+  padding: 1.5rem;
+  font-size: 0.875rem;
+  color: #64748b;
+  text-align: center;
+}
+
+.callout {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.machine-links {
+  font-size: 0.875rem;
+  margin-top: 2rem;
+}

@@ -36,6 +36,8 @@ import { WikiPageId, Breadcrumb, ChecklistItem, GlossaryItem } from './types';
 import { faqsByPage, evidenceFacts, glossaryList, initialChecklist } from './wikiData';
 import { ValuationCalculator } from './components/ValuationCalculator';
 import { DomainGenerator } from './components/DomainGenerator';
+import { SAW_LINKS } from './sawLinks';
+import { WIKI_BASE, wikiPageUrl, wikiPathForTab, tabFromPathname, WIKI_TAB_TO_SLUG } from './siteUrls';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<WikiPageId>('wiki-home');
@@ -50,17 +52,45 @@ export default function App() {
   });
 
   // Hotlink App Images from wiki logo standards
-  const logoImage = 'https://saw.com/site/assets/files/1/saw-logo-white-nav.svg';
+  const logoImage = SAW_LINKS.logo;
 
   useEffect(() => {
     localStorage.setItem('sdw-checklists', JSON.stringify(checklists));
   }, [checklists]);
 
-  // Scroll to top on tab change
+  // Sync wiki paths ↔ in-app tabs (canonical URLs on your-website.com, not saw.com)
+  useEffect(() => {
+    const tab = tabFromPathname(window.location.pathname);
+    setActiveTab(tab);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setActiveTab(tabFromPathname(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigateToTab = (tab: WikiPageId) => {
+    const path = wikiPathForTab(tab);
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+    setActiveTab(tab);
+  };
+
+  // Scroll to top + canonical URL on tab change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setMobileMenuOpen(false);
     setSearchQuery('');
+
+    const slug = WIKI_TAB_TO_SLUG[activeTab];
+    const canonical = slug ? wikiPageUrl(slug) : WIKI_BASE;
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.href = canonical;
+
+    const slugLabel = slug?.replace(/-/g, ' ') ?? 'home';
+    document.title = `${slugLabel.replace(/\b\w/g, (c) => c.toUpperCase())} | The Founder Domain Playbook`;
   }, [activeTab]);
 
   const handleToggleFaq = (id: string) => {
@@ -206,7 +236,7 @@ export default function App() {
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => navigateToTab(item.id)}
                 className={`w-full flex items-center space-x-3 px-3 py-2 text-xs font-semibold rounded-lg transition-all text-left cursor-pointer ${
                   IsActive
                     ? 'bg-blue-600 text-white shadow-xs'
@@ -230,7 +260,7 @@ export default function App() {
               The premier domain acquisition brokerage trusted by high-growth SaaS, Fintech, and AI startups worldwide.
             </p>
             <a
-              href="https://saw.com/services/"
+              href={SAW_LINKS.appraisals}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-1 inline-flex items-center space-x-1 text-[10px] text-white font-bold hover:underline"
@@ -261,7 +291,7 @@ export default function App() {
           {/* Quick search shortcut */}
           <button
             onClick={() => {
-              setActiveTab('wiki-home');
+              navigateToTab('wiki-home');
               setTimeout(() => {
                 const searchInput = document.getElementById('search-wiki-query');
                 if (searchInput) searchInput.focus();
@@ -306,7 +336,7 @@ export default function App() {
                   <button
                     key={item.id}
                     onClick={() => {
-                      setActiveTab(item.id);
+                      navigateToTab(item.id);
                       setMobileMenuOpen(false);
                     }}
                     className={`w-full flex items-center space-x-3 px-3 py-2 text-xs font-semibold rounded-lg transition-all text-left cursor-pointer ${
@@ -325,7 +355,7 @@ export default function App() {
                 Need professional guidance? Consult private stealth domain brokers on our chat or outreach.
               </p>
               <a
-                href="https://saw.com"
+                href={SAW_LINKS.home}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 inline-flex items-center space-x-1.5 text-xs text-[#38BDF8] font-bold"
@@ -350,7 +380,7 @@ export default function App() {
                 {idx > 0 && <span className="text-slate-300">/</span>}
                 {b.pageId ? (
                   <button
-                    onClick={() => setActiveTab(b.pageId!)}
+                    onClick={() => navigateToTab(b.pageId!)}
                     className="hover:text-blue-600 hover:underline cursor-pointer"
                   >
                     {b.label}
@@ -399,7 +429,7 @@ export default function App() {
                     <button
                       key={i}
                       onClick={() => {
-                        setActiveTab(res.target);
+                        navigateToTab(res.target);
                         setSearchQuery('');
                       }}
                       className="w-full text-left px-3.5 py-2.5 hover:bg-blue-50/50 transition-colors block"
@@ -443,7 +473,7 @@ export default function App() {
                   </p>
                   <div className="flex flex-wrap gap-2.5 pt-2">
                     <button
-                      onClick={() => setActiveTab('domain-strategy')}
+                      onClick={() => navigateToTab('domain-strategy')}
                       className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg transition-all shadow-xs cursor-pointer"
                     >
                       Browse Handbooks
@@ -471,7 +501,7 @@ export default function App() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {/* Card 1: Launch */}
                   <div
-                    onClick={() => setActiveTab('domain-strategy')}
+                    onClick={() => navigateToTab('domain-strategy')}
                     className="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-blue-500 transition-all cursor-pointer hover:shadow-md group flex flex-col justify-between"
                   >
                     <div className="space-y-2">
@@ -489,7 +519,7 @@ export default function App() {
 
                   {/* Card 2: Upgrade */}
                   <div
-                    onClick={() => setActiveTab('domain-strategy')}
+                    onClick={() => navigateToTab('domain-strategy')}
                     className="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-blue-500 transition-all cursor-pointer hover:shadow-md group flex flex-col justify-between"
                   >
                     <div className="space-y-2">
@@ -507,7 +537,7 @@ export default function App() {
 
                   {/* Card 3: Taken .com */}
                   <div
-                    onClick={() => setActiveTab('domain-negotiation')}
+                    onClick={() => navigateToTab('domain-negotiation')}
                     className="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-blue-500 transition-all cursor-pointer hover:shadow-md group flex flex-col justify-between"
                   >
                     <div className="space-y-2">
@@ -525,7 +555,7 @@ export default function App() {
 
                   {/* Card 4: Valuation */}
                   <div
-                    onClick={() => setActiveTab('facts-evidence')}
+                    onClick={() => navigateToTab('facts-evidence')}
                     className="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-blue-500 transition-all cursor-pointer hover:shadow-md group flex flex-col justify-between"
                   >
                     <div className="space-y-2">
@@ -543,7 +573,7 @@ export default function App() {
 
                   {/* Card 5: Professional Brokering */}
                   <div
-                    onClick={() => setActiveTab('domain-broker')}
+                    onClick={() => navigateToTab('domain-broker')}
                     className="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-blue-500 transition-all cursor-pointer hover:shadow-md group flex flex-col justify-between"
                   >
                     <div className="space-y-2">
@@ -561,7 +591,7 @@ export default function App() {
 
                   {/* Card 6: Escrow Transfer Safety */}
                   <div
-                    onClick={() => setActiveTab('domain-escrow')}
+                    onClick={() => navigateToTab('domain-escrow')}
                     className="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-blue-500 transition-all cursor-pointer hover:shadow-md group flex flex-col justify-between"
                   >
                     <div className="space-y-2">
@@ -638,7 +668,7 @@ export default function App() {
                   </p>
                 </div>
                 <a
-                  href="https://saw.com/services/appraisals/"
+                  href={SAW_LINKS.appraisals}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg transition-all flex items-center space-x-1 whitespace-nowrap shadow-xs cursor-pointer"
@@ -917,21 +947,21 @@ export default function App() {
               <div className="space-y-3">
                 <h3 className="font-display-full text-base font-bold text-slate-900">Recommended Services Partner</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <a href="https://saw.com/buy-domains/" target="_blank" rel="noopener noreferrer" className="p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg block text-xs space-y-1 group">
+                  <a href={SAW_LINKS.buyDomain} target="_blank" rel="noopener noreferrer" className="p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg block text-xs space-y-1 group">
                     <span className="font-bold text-slate-800 group-hover:text-blue-600 flex items-center justify-between">
                       <span>Buy Premium Domains</span>
                       <ExternalLink className="h-3 w-3" />
                     </span>
                     <p className="text-[11px] text-slate-550">Browse absolute authority assets listed globally inside Saw.com holdings.</p>
                   </a>
-                  <a href="https://saw.com/sell-domains/" target="_blank" rel="noopener noreferrer" className="p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg block text-xs space-y-1 group">
+                  <a href={SAW_LINKS.sell} target="_blank" rel="noopener noreferrer" className="p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg block text-xs space-y-1 group">
                     <span className="font-bold text-slate-800 group-hover:text-blue-600 flex items-center justify-between">
                       <span>Sell Your Inventory</span>
                       <ExternalLink className="h-3 w-3" />
                     </span>
                     <p className="text-[11px] text-slate-550">Inquire to appraise, package, and list startup domain inventory at high value limits.</p>
                   </a>
-                  <a href="https://saw.com/services/appraisals/" target="_blank" rel="noopener noreferrer" className="p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg block text-xs space-y-1 group">
+                  <a href={SAW_LINKS.outboundBrokerage} target="_blank" rel="noopener noreferrer" className="p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg block text-xs space-y-1 group">
                     <span className="font-bold text-slate-800 group-hover:text-blue-600 flex items-center justify-between">
                       <span>Outbound Brokerage</span>
                       <ExternalLink className="h-3 w-3" />
@@ -1223,7 +1253,7 @@ export default function App() {
 
               {/* Recommended partner callouts */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <a href="https://saw.com/ai-domains/" target="_blank" rel="noopener noreferrer" className="p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg flex justify-between items-center text-xs group">
+                <a href={SAW_LINKS.marketplace} target="_blank" rel="noopener noreferrer" className="p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg flex justify-between items-center text-xs group">
                   <div className="space-y-0.5">
                     <span className="font-bold text-slate-800 group-hover:text-blue-600 inline-flex items-center space-x-1">
                       <span>Premium .ai Marketplace Inventory</span>
@@ -1404,12 +1434,12 @@ export default function App() {
                   <p className="text-xs text-slate-300">Don\'t open negotiation lines without checking professional comparables directories.</p>
                 </div>
                 <a
-                  href="https://saw.com/site/assets/files/1/saw-logo-white-nav.svg"
+                  href={SAW_LINKS.appraisals}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg transition-all"
                 >
-                  Download Master PDF Outline
+                  Get Professional Appraisal
                 </a>
               </div>
             </div>
@@ -1574,7 +1604,7 @@ export default function App() {
         {/* Global sticky footer partner info */}
         <footer className="mt-auto border-t border-slate-200 bg-white py-6 px-4 md:px-8 text-center text-slate-400 text-[11px]">
           <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono">
-            <span>© 2026 Startup Domain Wiki. Compiled partnership with <a href="https://saw.com" target="_blank" rel="noopener noreferrer" className="font-bold underline text-blue-600 hover:text-blue-700">Saw.com</a>.</span>
+            <span>© 2026 The Founder Domain Playbook ({WIKI_BASE}). Commercial resources via <a href={SAW_LINKS.home} target="_blank" rel="noopener noreferrer" className="font-bold underline text-blue-600 hover:text-blue-700">Saw.com</a>.</span>
             <span>Ref SDW-INDEX-09b | Verified SSL Escrow Transfers</span>
           </div>
         </footer>
@@ -1583,7 +1613,7 @@ export default function App() {
       {/* Mobile Sticky Bottom action bar mapping keys specifically from SDW guide logs */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 bg-[#0C1E3E] text-white border-t border-slate-800/80 h-16 flex items-center justify-around px-2 z-40">
         <button
-          onClick={() => setActiveTab('wiki-home')}
+          onClick={() => navigateToTab('wiki-home')}
           className={`flex flex-col items-center justify-center p-1.5 transition-all cursor-pointer ${activeTab === 'wiki-home' ? 'text-blue-400' : 'text-slate-400'}`}
         >
           <BookOpen className="h-4 w-4" />
@@ -1591,7 +1621,7 @@ export default function App() {
         </button>
 
         <button
-          onClick={() => setActiveTab('domain-strategy')}
+          onClick={() => navigateToTab('domain-strategy')}
           className={`flex flex-col items-center justify-center p-1.5 transition-all cursor-pointer ${activeTab === 'domain-strategy' ? 'text-blue-400' : 'text-slate-400'}`}
         >
           <Compass className="h-4 w-4" />
@@ -1599,7 +1629,7 @@ export default function App() {
         </button>
 
         <button
-          onClick={() => setActiveTab('master-checklist')}
+          onClick={() => navigateToTab('master-checklist')}
           className={`flex flex-col items-center justify-center p-1.5 transition-all cursor-pointer ${activeTab === 'master-checklist' ? 'text-blue-400' : 'text-slate-400'}`}
         >
           <ClipboardList className="h-4 w-4" />
@@ -1608,7 +1638,7 @@ export default function App() {
 
         <button
           onClick={() => {
-            setActiveTab('wiki-home');
+            navigateToTab('wiki-home');
             setTimeout(() => {
               const calculatorEl = document.getElementById('valuation-appraisal-calculator');
               if (calculatorEl) calculatorEl.scrollIntoView({ behavior: 'smooth' });
@@ -1621,7 +1651,7 @@ export default function App() {
         </button>
 
         <button
-          onClick={() => setActiveTab('glossary')}
+          onClick={() => navigateToTab('glossary')}
           className={`flex flex-col items-center justify-center p-1.5 transition-all cursor-pointer ${activeTab === 'glossary' ? 'text-blue-400' : 'text-slate-400'}`}
         >
           <Bookmark className="h-4 w-4" />

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles, Globe, ArrowRight, HelpCircle } from 'lucide-react';
+import { sawBuyDomainInquiry } from '../sawLinks';
 
 export const DomainGenerator: React.FC = () => {
   const [keyword, setKeyword] = useState('cloud');
@@ -104,7 +105,7 @@ export const DomainGenerator: React.FC = () => {
 
               <div className="col-span-3 md:col-span-3 text-right">
                 <a
-                  href={`https://saw.com/buy-domains/?q=${item.name}${item.tld}`}
+                  href={sawBuyDomainInquiry(item.name, item.tld)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center text-[11px] font-bold text-purple-600 hover:text-purple-700 hover:underline space-x-0.5 cursor-pointer"

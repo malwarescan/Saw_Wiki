@@ -1,20 +1,52 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# The Founder Domain Playbook
 
-# Run and deploy your AI Studio app
+**Static, crawlable wiki** for startup domain strategy — full HTML in source (no client-only React shell in production).
 
-This contains everything you need to run your app locally.
+Wiki base: **https://www.your-website.com**  
+Commercial provider: **Saw.com** (`https://saw.com/#organization`)
 
-View your app in AI Studio: https://ai.studio/apps/819636e7-5353-4c8b-ad27-902b2c62c0bc
+## Build (production)
 
-## Run Locally
+```bash
+npm install
+npm run build
+```
 
-**Prerequisites:**  Node.js
+Output: `dist/` with pre-rendered HTML per route:
 
+- `/` — home with H1, body copy, internal links, inline JSON-LD
+- `/wiki/{topic}/` — 14 topic pages with FAQs in HTML
+- `/entities/{slug}/` — concept entities
+- `/audience/{slug}/` — audience entities
+- `schema.jsonld`, `entity.json`, `facts.json`, `llms.txt`, `agents.txt`
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Run locally
+
+```bash
+npm run dev
+```
+
+Serves `dist/` at http://localhost:3000 — **View Source** shows real content (not `<div id="root"></div>`).
+
+## QA crawlability
+
+```bash
+npm run build
+curl -s dist/index.html | head -80
+```
+
+Confirm:
+
+- `<h1>` present
+- Internal `<a href="/wiki/...">` links
+- `<script type="application/ld+json">` inline
+- FAQ text in HTML
+- No `/@vite/client`, `/@react-refresh`, or `/src/main.tsx`
+
+## Legacy React SPA (optional)
+
+Interactive prototype (not used for production SEO build):
+
+```bash
+npm run dev:spa
+```
