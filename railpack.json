@@ -7,11 +7,6 @@
     }
   },
   "deploy": {
-    "inputs": [
-      {
-        "step": "build",
-        "include": ["dist"]
-      }
-    ]
+    "startCommand": "node server.js"
   }
 }

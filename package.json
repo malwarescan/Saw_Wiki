@@ -9,6 +9,7 @@
     "preview": "serve dist -l 3001",
     "generate:assets": "tsx scripts/build-static-site.ts",
     "dev:spa": "vite --config vite.spa.config.ts --port=3000 --host=0.0.0.0",
+    "start": "node server.js",
     "lint": "tsc --noEmit",
     "clean": "rm -rf dist"
   },
