@@ -3,11 +3,11 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vite';
 
-/** Legacy React prototype — not used for Railway production deploy */
+/** Production UI build (Railway + local dev) */
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
-    outDir: 'dist-spa',
+    outDir: 'dist',
     emptyOutDir: true,
   },
   resolve: {
